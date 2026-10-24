@@ -16,8 +16,8 @@ export const authenticate = asyncHandler(async (req, _res, next) => {
   const token = extractToken(req);
   if (!token) throw ApiError.unauthorized("Authentication required");
 
-  const { sub } = verifyAccessToken(token); // JWT errors -> 401 via errorHandler
-  const user = await User.findById(sub);     // fresh read: role/active changes apply instantly
+  const { sub } = verifyAccessToken(token); 
+  const user = await User.findById(sub);     
   if (!user) throw ApiError.unauthorized("User no longer exists");
   if (!user.isActive) throw ApiError.forbidden("Your account has been deactivated");
 

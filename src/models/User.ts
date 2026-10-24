@@ -9,7 +9,7 @@ export interface IUser {
   password: string;
   role: Role;
   isActive: boolean;
-  managerId?: Types.ObjectId | null; 
+  managerId?: Types.ObjectId | null;
   refreshToken?: string | null;
   createdAt: Date;
   updatedAt: Date;
