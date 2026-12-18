@@ -20,7 +20,7 @@ if (!isProd) app.use(morgan("dev")); // add log when a api hit
 app.use("/api", apiLimiter);
 
 app.get("/health", (_req: Request, res: Response) => {
-  res.json({ success: true, message: "CRM API is running", data: { uptime: process.uptime() } });
+  res.json({ success: true, message: "CRM API is running fine", data: { uptime: process.uptime() } });
 }); // to check the duration the app is running
 
 app.use("/api/v1", routes); // routes with prefix 
