@@ -3,8 +3,7 @@ name: Deploy
 on:
   push:
     branches: [ "main" ]
-  # pull_request:
-  #   branches: [  ]
+
 jobs:
   deploy:
     runs-on: self-hosted
@@ -27,5 +26,5 @@ jobs:
           cp package.json package-lock.json $APP/
           cd $APP
           npm ci --omit=dev
-          pm2 restart crm-backend || pm2 start dist/main.js --name crm-backend
+          pm2 restart crm-ackend --update-env || pm2 start dist/server.js --name crm-ackend
           pm2 save
