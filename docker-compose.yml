@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    image: crm-backend:latest
+    container_name: crm-api
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+    dns:            # avoids the querySrv ECONNREFUSED issue you hit earlier
+      - 8.8.8.8
+      - 1.1.1.1
+    restart: unless-stopped
